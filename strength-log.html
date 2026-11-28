@@ -294,6 +294,76 @@
   .edit-hint{font-size:11px;color:var(--faint);}
   .exvol{font-family:"Oswald",sans-serif;font-variant-numeric:tabular-nums;color:var(--today);font-weight:700;font-size:14px;margin-right:2px;display:inline-flex;align-items:center;}
 
+  /* ---------- その日のまとめ（ストーリー用スクショ画面） ---------- */
+  .story-view{position:fixed;inset:0;z-index:220;background:#000;display:none;align-items:center;justify-content:center;}
+  .story-view.open{display:flex;}
+  .st-card{
+    width:min(100vw, calc(100dvh * 9 / 16)); aspect-ratio:9/16; container-type:inline-size; overflow:hidden;
+    background:radial-gradient(120% 60% at 100% 0%, rgba(246,166,9,.16), transparent 60%), linear-gradient(180deg,#181a1f 0%, var(--bg) 40%);
+    display:flex; flex-direction:column; padding:7cqw 6cqw 5cqw; color:var(--text);
+    --s:1;   /* 種目が多い日は stFit() で 1 → 0.6 まで縮める */
+  }
+  .st-hd{display:flex;justify-content:space-between;align-items:center;}
+  .st-brand{display:flex;align-items:center;gap:2.2cqw;}
+  .st-mark{width:7.5cqw;height:7.5cqw;border-radius:1.8cqw;}
+  .st-brand-name{font-weight:700;font-size:3.6cqw;line-height:1.1;}
+  .st-brand-sub{font-family:"Oswald",sans-serif;font-size:2.2cqw;letter-spacing:.3em;color:var(--faint);}
+  .st-date{font-family:"Oswald",sans-serif;display:flex;align-items:baseline;gap:1.6cqw;}
+  .st-date b{font-size:4.6cqw;font-weight:600;letter-spacing:.04em;}
+  .st-date span{font-size:3cqw;letter-spacing:.16em;color:var(--muted);}
+  .st-hero{display:flex;justify-content:space-between;align-items:flex-end;gap:3cqw;margin-top:calc(6cqw * var(--s));}
+  .st-chips{display:flex;flex-wrap:wrap;gap:1.6cqw;align-content:flex-end;max-width:34cqw;padding-bottom:1cqw;}
+  .st-chip{font-size:3.6cqw;font-weight:700;color:#1a1204;background:var(--accent);border-radius:5cqw;padding:.9cqw 3cqw;line-height:1.3;}
+  .st-chip.sub{background:transparent;color:var(--muted);border:1px solid var(--line);font-weight:500;}
+  .st-tot{text-align:right;line-height:1;}
+  .st-tot-label{font-family:"Oswald",sans-serif;font-size:2.4cqw;letter-spacing:.24em;color:var(--accent);margin-bottom:1.2cqw;}
+  .st-tot-num{font-family:"Oswald",sans-serif;font-weight:700;font-size:calc(16cqw * var(--s));letter-spacing:-.01em;white-space:nowrap;}
+  .st-tot-num small{font-size:.32em;color:var(--muted);font-weight:500;margin-left:.15em;}
+  .st-tot-d{font-family:"Oswald",sans-serif;font-weight:600;font-size:calc(7cqw * var(--s));margin-top:1.2cqw;white-space:nowrap;}
+  .st-tot-d small{font-size:.62em;font-weight:500;margin-left:.2em;}
+  .st-tot-d.up{color:var(--up);} .st-tot-d.down{color:var(--danger);} .st-tot-d.new{color:var(--muted);font-size:calc(4cqw * var(--s));}
+  .st-sec{font-family:"Oswald",sans-serif;font-size:2.6cqw;letter-spacing:.24em;color:var(--faint);
+          margin:calc(4.4cqw * var(--s)) 0 1.6cqw;display:flex;justify-content:space-between;}
+  .st-sec span:last-child{letter-spacing:.06em;font-family:"Noto Sans JP",sans-serif;}
+  .st-sec em{font-style:normal;font-family:"Noto Sans JP",sans-serif;letter-spacing:.04em;margin-left:2cqw;}
+  .st-list{display:flex;flex-direction:column;}
+  .st-ex{padding:calc(2cqw * var(--s)) 0;border-top:1px solid var(--line-soft);}
+  .st-ex:first-child{border-top:none;padding-top:0;}
+  .st-ex-top{display:flex;justify-content:space-between;align-items:baseline;gap:2cqw;}
+  .st-ex-name{font-size:calc(3.5cqw * var(--s));font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .st-ex-part{font-size:calc(2.3cqw * var(--s));color:var(--faint);border:1px solid var(--line);border-radius:1.2cqw;padding:0 1.2cqw;margin-left:1.4cqw;font-weight:400;vertical-align:.3cqw;}
+  .st-ex-vol{font-family:"Oswald",sans-serif;font-size:calc(4.2cqw * var(--s));font-weight:600;white-space:nowrap;}
+  .st-ex-vol small{font-size:2.6cqw;color:var(--muted);margin-left:.6cqw;font-weight:400;}
+  .st-ex-bottom{display:flex;justify-content:space-between;align-items:center;gap:2cqw;margin-top:calc(.8cqw * var(--s));}
+  .st-sets{font-family:"Oswald",sans-serif;font-size:calc(2.9cqw * var(--s));color:var(--muted);letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .st-sets i{font-style:normal;color:var(--faint);margin:0 .9cqw;}
+  .st-d{font-family:"Oswald",sans-serif;font-size:calc(2.9cqw * var(--s));font-weight:500;white-space:nowrap;}
+  .st-d.up{color:var(--up);} .st-d.down{color:var(--danger);} .st-d.same{color:var(--muted);}
+  .st-tag{font-family:"Noto Sans JP",sans-serif;font-size:2.2cqw;font-weight:500;border-radius:1cqw;padding:.2cqw 1.2cqw;margin-right:1.2cqw;}
+  .st-tag.heavy{color:var(--accent);background:rgba(246,166,9,.12);}
+  .st-tag.new{color:#1a1204;background:var(--accent);margin-right:0;}
+  .st-parts{display:flex;flex-direction:column;gap:calc(1.8cqw * var(--s));}
+  .st-part{display:grid;grid-template-columns:8cqw 1fr 15cqw 7cqw;align-items:center;gap:2cqw;font-size:2.9cqw;}
+  .st-part-name{font-weight:700;}
+  .st-bar{height:2.2cqw;background:var(--well);border-radius:2cqw;overflow:hidden;}
+  .st-bar i{display:block;height:100%;background:var(--accent);border-radius:2cqw;}
+  .st-part-vol{font-family:"Oswald",sans-serif;font-weight:500;text-align:right;}
+  .st-part-pct{font-family:"Oswald",sans-serif;color:var(--muted);text-align:right;}
+  .st-ft{margin-top:auto;padding-top:calc(4cqw * var(--s));display:flex;justify-content:space-between;align-items:center;font-size:2.4cqw;color:var(--faint);}
+  .st-ft b{font-family:"Oswald",sans-serif;letter-spacing:.24em;font-weight:500;}
+  /* 閉じるボタンと案内（タップで消える。スクショに写らないように） */
+  .st-ui{position:fixed;inset:0;pointer-events:none;transition:opacity .25s;}
+  .st-ui.hide{opacity:0;}
+  .st-ui.hide *{pointer-events:none !important;}
+  .st-close{position:absolute;top:calc(10px + env(safe-area-inset-top));right:10px;pointer-events:auto;width:40px;height:40px;border-radius:50%;
+            background:rgba(0,0,0,.6);border:1px solid var(--line);color:var(--text);font-size:20px;line-height:1;cursor:pointer;}
+  .st-hint{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));background:rgba(0,0,0,.75);
+           color:var(--text);font-size:12px;padding:8px 14px;border-radius:20px;white-space:nowrap;}
+  /* 履歴の日付の横のボタン */
+  .day-shot{background:var(--surface-2);border:1px solid var(--line);color:var(--muted);border-radius:6px;padding:3px 8px;cursor:pointer;
+            align-self:center;display:inline-flex;align-items:center;}
+  .day-shot svg{width:15px;height:15px;}
+
   /* ---------- Exercises tab ---------- */
   .ex-item{
     display:flex;align-items:center;gap:12px;
@@ -557,11 +627,16 @@
   .sh-new{border-style:dashed;}
   .sh-namerow{display:flex;gap:8px;align-items:center;margin-top:10px;}
   .sh-name{flex:1;height:42px;background:var(--well);border:1px solid var(--line);border-radius:10px;color:var(--text);font-size:16px;padding:0 12px;}
-  .sh-ex{border-top:1px solid var(--line-soft);padding:14px 0;}
+  .sh-ex{padding:16px 0 18px;}
+  .sh-ex + .sh-ex{border-top:1px solid var(--line);}
   .sh-step + .sh-ex{border-top:none;padding-top:4px;}
+  .sh-ex .field > label{margin-bottom:6px;}
   .sh-ex-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;}
   .sh-ex-name{font-weight:700;font-size:15px;}
-  .sh-ex-sub{font-size:11px;color:var(--faint);margin-top:2px;}
+  .sh-order{display:flex;flex-direction:column;gap:4px;flex:none;}
+  .sh-order .ord-btn{width:32px;height:26px;}
+  .sh-order .ord-btn svg{width:13px;height:13px;}
+  .sh-ex-title{flex:1;min-width:0;}
   .sh-ex .field{margin-bottom:12px;}
   .sh-ex .field:last-child{margin-bottom:0;}
   .sh-num{width:44px;padding:8px 0;}
@@ -883,21 +958,6 @@
         <button class="chip sel" type="button" data-v="unspecified">回答しない</button>
       </div>
     </div>
-    <div class="field" style="text-align:left">
-      <label>あなたは？</label>
-      <div class="chip-row" id="onboardType">
-        <button class="chip sel" type="button" data-v="general">一般の方</button>
-        <button class="chip" type="button" data-v="athlete">アスリート</button>
-      </div>
-    </div>
-    <div class="field" style="text-align:left;display:none" id="onboardPurposeField">
-      <label>目的</label>
-      <div class="chip-row" id="onboardPurpose">
-        <button class="chip sel" type="button" data-v="hypertrophy">筋量アップ</button>
-        <button class="chip" type="button" data-v="cut">減量</button>
-        <button class="chip" type="button" data-v="strength">筋力アップ</button>
-      </div>
-    </div>
 
     <button class="btn-primary" id="onboardStart" disabled>はじめる</button>
   </div>
@@ -964,6 +1024,15 @@
   </div>
 </div>
 
+<!-- その日のまとめ（ストーリー用） -->
+<div class="story-view" id="storyView" role="dialog" aria-modal="true" aria-label="その日のまとめ">
+  <div class="st-card" id="storyCard"></div>
+  <div class="st-ui" id="storyUi">
+    <button class="st-close" id="storyClose" aria-label="閉じる">×</button>
+    <div class="st-hint">画面をタップすると、このボタンと案内が消えます</div>
+  </div>
+</div>
+
 <!-- Usage Q&A -->
 <div class="modal-bg" id="helpModal">
   <div class="modal help-modal">
@@ -971,7 +1040,7 @@
     <button class="sp-add" id="helpTutorial">▶ チュートリアルをもう一度見る</button>
     <div class="help-list">
       <details><summary>目安の重さと回数はどうやって決まるの？</summary>
-        <p>3セットとも10回できたら、次回は1段階重くします。新しい重さは1セット目から挑戦して、10回に届かなかったら、そのあとのセットは前の重さに戻します。アスリートを選んだ人は、目的に合わせた回数の幅で進みます。</p></details>
+        <p>3セットとも10回できたら、次回は1段階重くします。新しい重さは1セット目から挑戦して、10回に届かなかったら、そのあとのセットは前の重さに戻します。4セット以上やる種目は、重さを上げながら合計ボリュームも前回を上回るように進みます。</p></details>
       <details><summary>10回に届かなかったらどうする？</summary>
         <p>そのあとのセットは前の重さに戻して、10回を目指してください。次回、また新しい重さに挑戦します。無理に回数を合わせる必要はありません。</p></details>
       <details><summary>「菅野式WP法」って何？</summary>
@@ -1012,22 +1081,7 @@
         <button class="chip" type="button" data-v="unspecified">回答しない</button>
       </div>
     </div>
-    <div class="field">
-      <label>あなたは？</label>
-      <div class="chip-row" id="profileType">
-        <button class="chip" type="button" data-v="general">一般の方</button>
-        <button class="chip" type="button" data-v="athlete">アスリート</button>
-      </div>
-    </div>
-    <div class="field" style="display:none" id="profilePurposeField">
-      <label>目的</label>
-      <div class="chip-row" id="profilePurpose">
-        <button class="chip" type="button" data-v="hypertrophy">筋量アップ</button>
-        <button class="chip" type="button" data-v="cut">減量</button>
-        <button class="chip" type="button" data-v="strength">筋力アップ</button>
-      </div>
-    </div>
-    <div class="user-hint">「性別」「一般の方／アスリート」「目的」は、初回の重さの案内と次のセットの目安（回数）に使われます。</div>
+    <div class="user-hint">「性別」は、初めての種目の重さの案内に使われます。</div>
     <div class="field">
       <label>アクセスコード <span class="unit-tag" id="coachStatus"></span></label>
       <input type="text" id="profileCode" inputmode="numeric" placeholder="お持ちの方のみ" autocomplete="off">
@@ -1185,7 +1239,11 @@
         ? Object.assign({ mid: e.id },
             (() => { const p = data.exPrefs[e.id] || {}, o = {};
                      if(p.kind) o.k = p.kind; if(p.dbCount) o.dc = p.dbCount;
-                     if(p.step != null) o.st = p.step; if(p.startW != null) o.sw = p.startW; return o; })())
+                     if(p.step != null) o.st = p.step; if(p.startW != null) o.sw = p.startW;
+                     if(p.body) o.b = p.body;
+                     if(p.compound != null) o.cmp = p.compound;
+                     if(p.unilateral != null) o.uni = p.unilateral;
+                     return o; })())
         : Object.assign({ n:e.name, b:e.body, cmp: e.compound!==false, uni: !!e.unilateral },
             e.step!=null ? {st:e.step} : null,
             e.kind ? {k:e.kind} : null,
@@ -1398,12 +1456,7 @@
       const btn=document.getElementById("onboardStart");
       const pick=pickChip;
 
-      ["onboardGender","onboardType","onboardPurpose"].forEach(wireSingleSelectChips);
-      const purposeField=document.getElementById("onboardPurposeField");
-      document.getElementById("onboardType").addEventListener("click", e=>{
-        const c=e.target.closest("[data-v]"); if(!c) return;
-        purposeField.style.display = (c.dataset.v==="athlete") ? "" : "none";
-      });
+      ["onboardGender"].forEach(wireSingleSelectChips);
 
       view.classList.add("open");
       setTimeout(()=>input.focus(),150);
@@ -1415,9 +1468,7 @@
         view.classList.remove("open");
         resolve({
           name,
-          gender: pick("onboardGender"),
-          type: pick("onboardType"),
-          purpose: pick("onboardPurpose")
+          gender: pick("onboardGender")
         });
       };
       btn.addEventListener("click", submit);
@@ -1478,7 +1529,7 @@
         if(oldRaw){ try{ first = JSON.parse(oldRaw); }catch(e){ first = null; } }
         const d = normalize(first); d.__name = profile.name;
         if(!oldRaw){
-          d.profile = {type:profile.type, purpose:profile.purpose, gender:profile.gender};
+          d.profile = { gender: profile.gender };
         }
         await sSet(uKey(id1), JSON.stringify(d));
         await saveMeta();
@@ -1697,35 +1748,12 @@
     }
     return { up: w => roundW(w + step), down: w => roundW(w - step), snap: w => snapStep(w, step) };
   }
-  // ---- 目安ロジック（一般の方: 3×10法＋菅野式WP法 ／ アスリート: 目的×段階式） ----
-  function isAthlete(){ return !!(data.profile && data.profile.type === "athlete"); }
-  // 旧データ移行: purposeが無く period がある場合 → hypertrophy/strengthはそのまま、power→strength
-  function athletePurpose(){
-    const p = data.profile || {};
-    if(p.purpose) return p.purpose;
-    if(p.period === "power") return "strength";
-    if(p.period) return p.period;
-    return "hypertrophy";
-  }
-
+  // ---- 目安ロジック（3×10法＋菅野式WP法。4セット以上はボリュームアップ） ----
   const GENERAL_RANGE = [8, 10];
-  const REP_RANGES = {                       // アスリート用
-    hypertrophy: { compound:[8,10],  iso:[10,12] },
-    strength:    { compound:[3,5],   iso:[6,8]   },
-    cut:         { compound:[10,12], iso:[13,15] },
-  };
   function repRange(exId){
     const ex = getExercise(exId);
-    let low, high;
-    if(isAthlete()){
-      const p = athletePurpose();
-      const r = REP_RANGES[p] || REP_RANGES.hypertrophy;
-      const isCompound = ex ? ex.compound !== false : true;
-      [low, high] = isCompound ? r.compound : r.iso;
-    } else {
-      [low, high] = GENERAL_RANGE;
-    }
-    if(ex && ex.unilateral){ low *= 2; high *= 2; }   // 片側種目は2倍（共通）
+    let [low, high] = GENERAL_RANGE;
+    if(ex && ex.unilateral){ low *= 2; high *= 2; }   // 片側種目は2倍
     return [low, high];
   }
 
@@ -1800,41 +1828,59 @@
     return R.map(r => ({ weight: L.snap(wpW), reps:r, why:"wp", mode:"wp" }));
   }
 
-  // アスリート用: 前回の記録から20%以上ボリュームが落ちた日（体調不良など）は目安の基準から外す
-  function targetBasisIndex(list){
-    for(let i=0;i<list.length;i++){
-      const cur=list[i], prior=list[i+1];
-      if(prior && prior.vol>0 && cur.vol<=prior.vol*0.8) continue;
-      return i;
-    }
-    return list.length ? list.length-1 : -1;
-  }
-  // アスリート用（段階式）: 全セットで上限に届いたら1セット目から重量を繰り上げ、下限割れで1段階下げる
-  function planTargets(prev, L, low, high, nSess, fixedN){
+  // 4セット以上：1回に1か所だけ前に進め、合計ボリュームは必ず前回を上回らせる
+  function volTargets(prev, L, low, high, n){
     const srcW = prev.sets.map(s=>s.weight), srcR = prev.sets.map(s=>s.reps);
-    const n = fixedN || srcW.length || 3;
-    const W = Array.from({length:n}, (_,i)=> srcW[i] ?? srcW[srcW.length-1] ?? 0);
-    const R = Array.from({length:n}, (_,i)=> srcR[i] ?? srcR[srcR.length-1] ?? 0);
-    const Wlow = Math.min(...W), Whigh = Math.max(...W);
-    const lead = (nSess < 3) ? 2 : 1;                 // 始めたては2セットずつ繰り上げ
-    const mk = (w, why="same") => ({ weight: L.snap(w), reps: high, low, high, why, mode:"range" });
-    const stepUp = base => Array.from({length:n}, (_,i)=> i<lead ? mk(L.up(base),"up") : mk(base));
-    const hitHigh = i => R[i] >= high, belowLow = i => R[i] < low;
-    if(Whigh > Wlow){
-      const leadIdx = W.map((w,i)=>({w,i})).filter(o=>o.w===Whigh).map(o=>o.i);
-      if(leadIdx.some(belowLow)) return Array.from({length:n}, ()=> mk(Wlow, "down"));
-      if(leadIdx.every(hitHigh)){
-        const newLead = Math.min(n, leadIdx.length + lead);
-        if(newLead >= n) return stepUp(Whigh);
-        return Array.from({length:n}, (_,i)=> i<newLead ? mk(Whigh,"up") : mk(Wlow));
+    const W = Array.from({length:n}, (_,i)=> srcW[i] ?? srcW[srcW.length-1]);
+    const R = Array.from({length:n}, (_,i)=> srcR[i] ?? srcR[srcR.length-1]);
+    const nLight = n >= 5 ? 2 : 1, h = n - nLight;                  // 軽いセット＝後ろの1〜2セット
+    const H  = [...Array(h).keys()];
+    const Lt = [...Array(nLight).keys()].map(i => i + h);
+    const tw = W.map(w => L.snap(w));
+    const tr = R.map((r,i)=> i >= h ? Math.max(r, low) : r);        // 軽いセットは前回の回数のまま（下限未満なら下限）
+    const why = W.map(()=> "same");
+    const Ht = Math.max(...H.map(i => W[i]));                        // 重いセットの一番重い重さ
+
+    const failed = H.find(i => R[i] < low);      // 下限を割った重いセット
+    const short  = H.find(i => R[i] < high);     // 上限に届いていない最初の重いセット
+    let changed = -1;
+    if(failed !== undefined){
+      changed = failed; tw[failed] = L.down(W[failed]); tr[failed] = high; why[failed] = "down";
+    } else if(short !== undefined){
+      changed = short; tr[short] = R[short] + 1; why[short] = "rep";
+      // 重いセットが+1回 → 軽いセットの上乗せ（下限より多い分）を1回だけ減らす
+      const over = Lt.filter(i => tr[i] > low);
+      if(over.length){
+        const j = over.reduce((a,b)=> tr[b] >= tr[a] ? b : a);       // 一番多いセット（同じなら後ろ）から
+        tr[j]--; why[j] = "pay";
       }
-      return Array.from({length:n}, (_,i)=> mk(W[i]));
     } else {
-      const W0 = Wlow;
-      if(R.some((_,i)=>belowLow(i)))  return Array.from({length:n}, ()=> mk(L.down(W0), "down"));
-      if(R.every((_,i)=>hitHigh(i)) && prev.sets.length>=Math.min(n,3)) return stepUp(W0);
-      return Array.from({length:n}, ()=> mk(W0));
+      const lag = H.find(i => W[i] < Ht);                            // 重いセットで、まだ上の重さにそろっていない
+      const lightTarget = L.down(Ht);                                // 軽いセットは重いセットの1段階下まで
+      const lagLight = Lt.find(i => W[i] < lightTarget);
+      if(lag !== undefined)           { changed = lag; tw[lag] = Ht; tr[lag] = low; }
+      else if(lagLight !== undefined) { changed = lagLight; tw[lagLight] = Math.min(L.up(W[lagLight]), lightTarget); tr[lagLight] = low; }
+      else                            { changed = 0; tw[0] = L.up(Ht); tr[0] = low; }
+      why[changed] = "up";
     }
+    const prevVol = prev.sets.reduce((a,s)=>a + s.weight*s.reps, 0);
+    const out = tw.map((w,i)=>({ weight:w, reps:tr[i], why:why[i], mode:"vol", light: i >= h }));
+    return { targets: out, prevVol, Lt, changed };
+  }
+
+  // 合計が前回以下なら、軽いセットに1回ずつ足して前回を上回らせる（重さを上げた回は+1〜2回になる）
+  // done: 今日すでに記録したセット（記録済みの位置は実際の記録で数え、まだのセットにだけ足す）
+  function volTopUp(r, done){
+    const t = r.targets.map(x => ({ ...x }));
+    const vol = () => t.reduce((a,x,i)=> a + (done[i] ? done[i].weight*done[i].reps : x.weight*x.reps), 0);
+    let open = r.Lt.filter(i => !done[i] && i !== r.changed);
+    if(!open.length) open = r.Lt.filter(i => !done[i]);
+    for(let k=0; vol() <= r.prevVol && open.length && k < 30; k++){
+      const i = open[k % open.length];
+      t[i].reps++;
+      t[i].why = (t[i].why === "pay") ? "same" : "comp";             // 減らした分を戻した場合は「前回と同じ」
+    }
+    return t;
   }
 
   // 自重種目: 回数だけを階段式に積む（上限なし）。重量は使わない。
@@ -1867,7 +1913,7 @@
     const presc = (typeof activePlan === "function") ? activePlan(exId) : null;   // 共有セットの処方（あれば）
     const [low, high] = presc ? [presc.low, presc.high] : repRange(exId);
     const list = pastSessionsList(exId);
-    const prev = list[0] || null;          // 3×10法/段階式は「直前の結果」が基準（不調日スキップはアスリートのみ別途適用）
+    const prev = list[0] || null;          // 目安は「直前の結果」が基準
     const done = todaySetsOf(exId);
 
     if(!prev || !prev.sets.length){
@@ -1888,13 +1934,10 @@
     } else {
       const sgn = (k === "assist") ? -1 : 1;
       const flip = s => ({ weight: sgn * s.weight, reps: s.reps });
-      if(isAthlete()){
-        const bi = targetBasisIndex(list);
-        const base = bi >= 0 ? list[bi] : prev;
-        const baseF = { ...base, sets: base.sets.map(flip) };
-        targets = planTargets(baseF, L, low, high, list.length, presc ? presc.sets : null)
-                    .map(t => ({ ...t, weight: Math.max(0, sgn * t.weight) }));
-        mode = "range";
+      const volMode = (n >= 4) && k !== "assist";   // 4セット以上はボリュームも伸ばす（補助・自重は対象外）
+      if(volMode){
+        targets = volTopUp(volTargets(prev, L, low, high, n), done);   // 記録するたびに残りを計算し直す
+        mode = "vol";
       } else {
         const prevF = { ...prev, sets: prev.sets.map(flip) };
         const doneF = done.map(flip);
@@ -2087,26 +2130,26 @@
 
     const assist = exKind(exId) === "assist";
     function whyText(t){
+      if(t.mode === "vol"){
+        if(t.why === "up")   return "このセットだけ1段階アップ";
+        if(t.why === "rep")  return "前回より1回増やす";
+        if(t.why === "down") return "下限割れのため1段階ダウン";
+        if(t.why === "comp") return "重さを上げた分、1回足して前回のボリュームを超える";
+        if(t.why === "pay")  return "重いセットが1回増えたので、1回減らす";
+        return t.light ? "軽いセット" : "前回と同じ";
+      }
       if(t.mode === "wp") return "菅野式WP法：1レップずつ積み上げ";
       if(t.mode === "bw") return "自重：前回より1回増やす";
-      if(t.mode === "range"){
-        if(t.why==="up")   return assist ? "補助を1段階減らす" : "1段階アップ";
-        if(t.why==="down") return assist ? "下限割れのため補助を1段階戻す" : "下限割れのため1段階ダウン";
-        return "同重量で上限狙い";
-      }
       if(t.why==="up")   return assist ? "補助を1段階減らして挑戦" : "新しい重量に挑戦";
       if(t.why==="back") return assist ? "前のセットで届かなかったので補助を戻して確実に" : "前のセットで届かなかったので重量を戻して確実に";
       return assist ? "同じ補助でもう一度10回に挑戦" : "同じ重量でもう一度10回に挑戦";
     }
-    const modeLabel = m => `<span class="g-mode">${({wp:"菅野式WP法", bw:"自重", range:"段階式"})[m] || "3×10法"}</span>`;
-    const repsLabel = t => (t.mode==="range" && t.low!=null && t.high!=null && t.low < t.high) ? `${t.low}〜${t.high}` : t.reps;
+    const modeLabel = m => `<span class="g-mode">${({wp:"菅野式WP法", bw:"自重", vol:"ボリュームアップ"})[m] || "3×10法"}</span>`;
+    const repsLabel = t => t.reps;
     function modeNote(t, s){
+      if(t.mode === "vol") return `<div class="g-range-note">合計 ${fmtNum(s.planVol)} を目指す（前回 ${fmtNum(s.prevVol)}）</div>`;
       if(t.mode === "wp") return `<div class="g-range-note">このセットは${t.reps}回。1レップずつ積み上げて、全セット上限がそろったら重量アップ。</div>`;
       if(t.mode === "bw") return `<div class="g-range-note">このセットは${t.reps}回。</div>`;
-      if(t.mode === "range"){
-        return (t.low!=null && t.high!=null && t.low < t.high)
-          ? `<div class="g-range-note">${t.low}回を目標とし、無理のない範囲で可能であれば${t.high}回まで可</div>` : "";
-      }
       const backLabel = assist ? `補助${fmtW(t.backW)}kgに戻す` : `${fmtW(t.backW)}kg×${t.reps}回に下げる`;
       return `<div class="g-range-note">${t.reps}回を目指す。届かなかったら、以降のセットは${backLabel}。</div>
          ${s.stall > 0 ? `<div class="g-range-note">停滞 ${s.stall}/3（3回続くと菅野式WP法に切り替え）</div>` : ""}`;
@@ -2292,9 +2335,6 @@
   function openProfileModal(){
     const p=data.profile||{};
     selectChip("profileGender", p.gender||"unspecified");
-    selectChip("profileType", p.type==="athlete" ? "athlete" : "general");
-    selectChip("profilePurpose", athletePurpose());
-    document.getElementById("profilePurposeField").style.display = (p.type==="athlete") ? "" : "none";
     const isCoach = !!(data.profile && data.profile.coach);
     document.getElementById("coachStatus").textContent = isCoach ? "コーチ権限 有効" : "";
     const codeField = document.getElementById("profileCode");
@@ -2311,7 +2351,7 @@
       if(await sha256hex(code) === CODE_HASH){ coach = true; toast("コーチ権限を有効化しました"); }
       else { toast("コードが正しくありません"); }
     }
-    data.profile = { type: pickChip("profileType"), purpose: pickChip("profilePurpose"), gender: pickChip("profileGender"), coach };
+    data.profile = { gender: pickChip("profileGender"), coach };
     await save();
     renderAll();
     closeProfileModal();
@@ -2490,6 +2530,120 @@
     toast(moving.length+"セットを "+newKey+" に移しました");
   }
 
+  // ---- その日のまとめ（ストーリー用スクショ画面） ----
+  const CAMERA='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg>';
+  const WD_EN = ["SUN","MON","TUE","WED","THU","FRI","SAT"];
+
+  // その種目の、key の日より前で一番新しいセッションのセット（無ければ null）
+  function prevSessionBefore(exId, key){
+    const m = exSessions(exId);
+    const k = Object.keys(m).filter(x => x < key).sort().pop();
+    return k ? m[k].slice().sort((a,b)=>a.ts-b.ts) : null;
+  }
+
+  function buildStory(key){
+    const sets = data.sets.filter(s => sessionKey(s) === key).sort((a,b)=>a.ts-b.ts);
+    const order = [], g = {};
+    sets.forEach(s => { if(!g[s.exId]){ g[s.exId] = []; order.push(s.exId); } g[s.exId].push(s); });
+    const vol  = ss => ss.reduce((a,s)=> a + s.weight*s.reps, 0);
+    const reps = ss => ss.reduce((a,s)=> a + s.reps, 0);
+    const n    = x => Math.round(x).toLocaleString("ja-JP");
+    const sign = x => x > 0 ? "+" : (x < 0 ? "−" : "±");
+    const pct  = (now, prev) => (Math.round(Math.abs(now - prev) / prev * 1000) / 10).toFixed(1);
+
+    const ex = order.map(id => {
+      const e = getExercise(id);
+      return { id, name: exName(id), part: (e && e.body) || "その他", kind: exKind(id),
+               noVol: hideVolume(id), sets: g[id], prev: prevSessionBefore(id, key) };
+    });
+    const wEx   = ex.filter(x => !x.noVol);
+    const total = wEx.reduce((a,x)=> a + vol(x.sets), 0);
+    const cmp   = wEx.filter(x => x.prev);                          // 前回もある種目どうしで比べる
+    const tNow  = cmp.reduce((a,x)=> a + vol(x.sets), 0);
+    const tPrev = cmp.reduce((a,x)=> a + vol(x.prev), 0);
+    const tD    = tNow - tPrev;
+
+    const parts = {};
+    wEx.forEach(x => parts[x.part] = (parts[x.part] || 0) + vol(x.sets));
+    const used  = [...new Set(ex.map(x => x.part))].sort((a,b)=> (parts[b] || 0) - (parts[a] || 0));
+    const partRows = Object.entries(parts).sort((a,b)=> b[1] - a[1]);
+    const maxP  = Math.max(1, ...partRows.map(p => p[1]));
+
+    const row = x => {
+      const as = x.kind === "assist";
+      const now = x.noVol ? reps(x.sets) : vol(x.sets);
+      const setsTxt = x.sets.map(s => as ? `補助${fmtW(s.weight)}×${s.reps}` : (x.noVol ? `${s.reps}回` : `${fmtW(s.weight)}×${s.reps}`)).join("<i>·</i>");
+      let d;
+      if(!x.prev){
+        d = `<span class="st-d"><span class="st-tag new">初</span></span>`;
+      } else if(as && Math.min(...x.sets.map(s=>s.weight)) !== Math.min(...x.prev.map(s=>s.weight))){
+        const aD = Math.min(...x.sets.map(s=>s.weight)) - Math.min(...x.prev.map(s=>s.weight));   // 補助は減るほど前進
+        d = `<span class="st-d ${aD < 0 ? "up" : "down"}">補助 ${sign(aD)}${fmtW(Math.abs(aD))}kg</span>`;
+      } else {
+        const p = x.noVol ? reps(x.prev) : vol(x.prev), diff = now - p;
+        const cls = diff > 0 ? "up" : (diff < 0 ? "down" : "same");
+        if(x.noVol) d = `<span class="st-d ${cls}">${sign(diff)}${Math.abs(diff)}回</span>`;
+        else {
+          const hv = (diff < 0 && heavierThanPrev(x.sets, x.prev)) ? `<span class="st-tag heavy">より重く</span>` : "";
+          d = `<span class="st-d ${cls}">${hv}${sign(diff)}${n(Math.abs(diff))}kg（${sign(diff)}${p ? pct(now,p) : "0.0"}%）</span>`;
+        }
+      }
+      return `<div class="st-ex">
+        <div class="st-ex-top">
+          <span class="st-ex-name">${escapeHtml(x.name)}<span class="st-ex-part">${escapeHtml(x.part)}</span></span>
+          <span class="st-ex-vol">${x.noVol ? `${now}<small>回</small>` : `${n(now)}<small>kg</small>`}</span>
+        </div>
+        <div class="st-ex-bottom"><span class="st-sets">${setsTxt}</span>${d}</div>
+      </div>`;
+    };
+
+    const [y, m, dd] = key.split("-").map(Number);
+    const dow = WD_EN[new Date(y, m-1, dd).getDay()];
+    const totD = !cmp.length || !tPrev
+      ? `<div class="st-tot-d new">初めての記録</div>`
+      : `<div class="st-tot-d ${tD >= 0 ? "up" : "down"}">${sign(tD)}${n(Math.abs(tD))}kg<small>(${sign(tD)}${pct(tNow,tPrev)}%)</small></div>`;
+
+    return `
+      <div class="st-hd">
+        <div class="st-brand"><img class="st-mark" src="icon-192.png" alt=""><div><div class="st-brand-name">筋トレログ</div><div class="st-brand-sub">STRENGTH LOG</div></div></div>
+        <div class="st-date"><b>${m}.${String(dd).padStart(2,"0")}</b><span>${dow}</span></div>
+      </div>
+      <div class="st-hero">
+        <div class="st-chips">${used.map(k => `<span class="st-chip ${parts[k] ? "" : "sub"}">${escapeHtml(k)}</span>`).join("")}</div>
+        <div class="st-tot">
+          <div class="st-tot-label">TOTAL VOLUME</div>
+          <div class="st-tot-num">${n(total)}<small>kg</small></div>
+          ${totD}
+        </div>
+      </div>
+      <div class="st-sec"><span>EXERCISES<em>${ex.length}種目・${sets.length}セット</em></span><span>前回比</span></div>
+      <div class="st-list">${ex.map(row).join("")}</div>
+      ${partRows.length ? `<div class="st-sec"><span>BY BODY PART</span></div>
+      <div class="st-parts">${partRows.map(([k,v]) => `
+        <div class="st-part"><span class="st-part-name">${escapeHtml(k)}</span><span class="st-bar"><i style="width:${v/maxP*100}%"></i></span>
+          <span class="st-part-vol">${n(v)}kg</span><span class="st-part-pct">${total ? Math.round(v/total*100) : 0}%</span></div>`).join("")}
+      </div>` : ""}
+      <div class="st-ft"><span>timetobulkup.github.io/strength-log</span><b>#筋トレログ</b></div>`;
+  }
+
+  // 種目が多くて入りきらないときは、全体を少しずつ縮めて1画面に収める
+  function stFit(){
+    const card = document.getElementById("storyCard");
+    let s = 1; card.style.setProperty("--s", s);
+    while(s > 0.6 && card.scrollHeight > card.clientHeight + 1){
+      s = Math.round((s - 0.05) * 100) / 100;
+      card.style.setProperty("--s", s);
+    }
+  }
+  function openStory(key){
+    document.getElementById("storyCard").innerHTML = buildStory(key);
+    document.getElementById("storyUi").classList.remove("hide");
+    document.getElementById("storyView").classList.add("open");
+    requestAnimationFrame(stFit);
+    if(document.fonts) document.fonts.ready.then(stFit);
+  }
+  function closeStory(){ document.getElementById("storyView").classList.remove("open"); }
+
   function renderHistory(){
     const filter=document.getElementById("histFilter").value || "__all";
     let sets=data.sets.slice();
@@ -2516,6 +2670,7 @@
       html+=`<div class="day-block${editing?" editing":""}"><div class="day-head">`
         +`<span class="date num">${f.main}</span>`
         +`<span style="color:var(--muted);font-size:13px">${f.sub}</span>`
+        +`<button class="day-shot" data-histshot="${k}" aria-label="この日のまとめ（スクショ用）">${CAMERA}</button>`
         +`<span class="meta">${dSets.length}セット ・ ${fmtNum(vol)}kg</span>`
         +`<button class="day-edit${editing?" on":""}" data-histedit="${k}">${editing?"完了":"編集"}</button>`
         +`</div>`;
@@ -2701,7 +2856,7 @@
     for(let i=0;i<30;i++){ const nm = "共有"+(CIRCLED[i]||(i+1)); if(!data.shareSets.some(s=>s.name===nm)) return nm; }
     return "共有"+uid().slice(0,4);
   }
-  // 共有セットの種目に指定が無いときの既定値（コーチ自身の一般／アスリート設定に左右されない固定値）
+  // 共有セットの種目に指定が無いときの既定値（共有メニューで指定が無いときに使う）
   function defaultPresc(exId){
     const e = getExercise(exId);
     const m = (e && e.unilateral) ? 2 : 1;
@@ -2760,7 +2915,7 @@
     // 3. 種目とセット数・回数
     if(sp){
       h += `<div class="sh-block"><div class="sh-step">3. 種目とセット数・回数</div>
-        ${sp.exIds.length ? sp.exIds.map(id => shExRow(sp, id)).join("") : `<div class="split-empty-note">まだ種目がありません。</div>`}
+        ${sp.exIds.length ? sp.exIds.map((id, i) => shExRow(sp, id, i, sp.exIds.length)).join("") : `<div class="split-empty-note">まだ種目がありません。</div>`}
         <button class="sp-add" data-sh="add-ex">＋ 種目を追加</button>
       </div>`;
     }
@@ -2787,21 +2942,57 @@
     }
   }
 
+  // 種目の設定を1項目だけ書き換える（saveEx と同じ保存ルールの1項目版）
+  // key: "body" | "kind" | "dbCount" | "compound" | "unilateral"
+  async function setExAttr(id, key, val){
+    if(isMaster(id)){
+      const m = MASTER_EXERCISES.find(e => e.id === id); if(!m) return;
+      const base = { ...m, compound: m.compound !== false, unilateral: !!m.unilateral };
+      const p = data.exPrefs[id] || {};
+      if(val == null || base[key] === val) delete p[key];   // カタログと同じなら差分を消す
+      else p[key] = val;
+      if(key === "kind" && val !== "dumbbell") delete p.dbCount;
+      if(Object.keys(p).length) data.exPrefs[id] = p; else delete data.exPrefs[id];
+    } else {
+      const e = data.exercises.find(x => x.id === id); if(!e) return;
+      if(val == null) delete e[key]; else e[key] = val;
+      if(key === "kind" && val !== "dumbbell") delete e.dbCount;
+    }
+    await save();
+    renderAll();            // 種目タブ・記録画面の表示も更新
+    renderShareTab();
+  }
+
   // 種目1つ分：名前の下に、種目タブの編集画面と同じ見た目で設定欄をそのまま出す
-  function shExRow(sp, id){
+  function shExRow(sp, id, idx, total){
     const e = getExercise(id);
     const p = (sp.plan && sp.plan[id]) || defaultPresc(id);
     const bw = e && e.kind === "bodyweight";
-    const KIND_LABEL = { barbell:"バーベル", dumbbell:"ダンベル", machine:"マシン（ピン式）", plate:"マシン（プレート式）", bodyweight:"自重", assist:"補助" };
-    const sub = [e && KIND_LABEL[e.kind], e && e.unilateral ? "片側" : ""].filter(Boolean).join("・");
+    const chips = (key, opts, cur) => `<div class="chip-row">${opts.map(([v, label]) =>
+      `<button type="button" class="chip ${cur === v ? "sel" : ""}" data-sh="attr" data-id="${id}" data-k="${key}" data-v="${v}">${label}</button>`).join("")}</div>`;
+    const attrHtml = !e ? "" : `
+      <div class="field"><label>部位</label>
+        ${chips("body", BODYPARTS.map(b => [b, b]), e.body)}</div>
+      <div class="field"><label>使用する器具</label>
+        ${chips("kind", [["barbell","バーベル"],["dumbbell","ダンベル"],["machine","マシン（ピン式）"],["plate","マシン（プレート式）"],["bodyweight","自重"],["assist","補助"]], e.kind || "")}</div>
+      ${e.kind === "dumbbell" ? `<div class="field"><label>使うダンベルの数</label>
+        ${chips("dbCount", [["2","2個（両手）"],["1","1個"]], String(e.dbCount || 2))}</div>` : ""}
+      <div class="field"><label>種目タイプ</label>
+        ${chips("compound", [["1","多関節"],["0","単関節"]], e.compound === false ? "0" : "1")}</div>
+      <div class="field"><label>左右</label>
+        ${chips("unilateral", [["0","両側"],["1","片側"]], e.unilateral ? "1" : "0")}</div>`;
     return `<div class="sh-ex">
       <div class="sh-ex-head">
-        <div>
+        <div class="sh-order">
+          <button type="button" class="ord-btn" data-sh="move" data-id="${id}" data-d="-1" ${idx === 0 ? "disabled" : ""} aria-label="上へ">${CARET_UP}</button>
+          <button type="button" class="ord-btn" data-sh="move" data-id="${id}" data-d="1"  ${idx === total - 1 ? "disabled" : ""} aria-label="下へ">${CARET_DOWN}</button>
+        </div>
+        <div class="sh-ex-title">
           <div class="sh-ex-name">${e ? escapeHtml(e.name) : "(削除された種目)"}</div>
-          ${sub ? `<div class="sh-ex-sub">${sub}</div>` : ""}
         </div>
         <button class="icon-btn sm" data-sh="rm-ex" data-id="${id}" aria-label="外す">${MINUS}</button>
       </div>
+      ${attrHtml}
       <div class="field">
         <label>セット数</label>
         <div class="chip-row">
@@ -2847,6 +3038,24 @@
         sp.exIds = sp.exIds.filter(x => x !== el.dataset.id);
         if(sp.plan) delete sp.plan[el.dataset.id];
         break;
+      case "attr": {
+        const { id, k, v } = el.dataset;
+        const e = getExercise(id); if(!e) return;
+        let val;
+        if(k === "compound" || k === "unilateral") val = (v === "1");
+        else if(k === "dbCount") val = parseInt(v, 10);
+        else if(k === "kind") val = (e.kind === v) ? null : v;   // 選択中の器具をもう一度押すと未設定に戻す（カスタム種目のみ意味がある）
+        else val = v;
+        await setExAttr(id, k, val);
+        return;   // setExAttr の中で保存・再描画済み
+      }
+      case "move": {
+        const i = sp.exIds.indexOf(el.dataset.id);
+        const j = i + parseInt(el.dataset.d, 10);
+        if(i < 0 || j < 0 || j >= sp.exIds.length) return;
+        [sp.exIds[i], sp.exIds[j]] = [sp.exIds[j], sp.exIds[i]];
+        break;   // 下の save() → renderShareTab() で並びが更新される
+      }
       case "sets": {
         const id = el.dataset.id;
         sp.plan = sp.plan || {};
@@ -2868,6 +3077,10 @@
     }
     await save();
     renderShareTab();
+    if(a === "move"){   // 動かした種目が画面内に見えるようにする
+      const row = document.querySelector(`#shareTab [data-sh="move"][data-id="${el.dataset.id}"]`);
+      if(row) row.closest(".sh-ex").scrollIntoView({ block:"nearest" });
+    }
   }
 
   // 名前の変更: 入力中は再描画しない（キーボードが閉じないように）。確定（change）したらチップの表示を更新。
@@ -2899,6 +3112,9 @@
         const add = {};
         if(pe.k) add.kind = pe.k; if(pe.dc) add.dbCount = pe.dc;
         if(pe.st != null) add.step = pe.st; if(pe.sw != null) add.startW = pe.sw;
+        if(pe.b) add.body = pe.b;
+        if(pe.cmp != null) add.compound = pe.cmp;
+        if(pe.uni != null) add.unilateral = pe.uni;
         if(Object.keys(add).length){
           const cur = data.exPrefs[pe.mid] || {};
           for(const [k2, v2] of Object.entries(add)) if(cur[k2] == null) cur[k2] = v2;   // 選手が設定済みの項目は上書きしない
@@ -3428,16 +3644,25 @@
     document.getElementById("userNameInput").addEventListener("keydown",e=>{ if(e.key==="Enter") commitUser(); });
     document.getElementById("userRecoverBtn").addEventListener("click",runRecovery);
     document.getElementById("userDiagBtn").addEventListener("click",runDiagnostics);
-    ["profileGender","profileType","profilePurpose"].forEach(wireSingleSelectChips);
-    document.getElementById("profileType").addEventListener("click", e=>{
-      const c=e.target.closest("[data-v]"); if(!c) return;
-      document.getElementById("profilePurposeField").style.display = (c.dataset.v==="athlete") ? "" : "none";
-    });
+    ["profileGender"].forEach(wireSingleSelectChips);
     document.getElementById("userProfileBtn").addEventListener("click",()=>{ closeUserSheet(); openProfileModal(); });
     document.getElementById("profileCancel").addEventListener("click",closeProfileModal);
     document.getElementById("profileSave").addEventListener("click",saveProfile);
     document.getElementById("profileModal").addEventListener("click",e=>{ if(e.target.id==="profileModal") closeProfileModal(); });
     document.getElementById("noSaveX").addEventListener("click",()=>document.getElementById("noSave").classList.remove("show"));
+    // その日のまとめ（ストーリー用）
+    document.getElementById("storyClose").addEventListener("click", e => { e.stopPropagation(); closeStory(); });
+    // 画面をタップすると × と案内を消す／もう一度タップで戻す（スクショに写らないように）
+    document.getElementById("storyView").addEventListener("click", e => {
+      if(e.target.closest("#storyClose")) return;
+      document.getElementById("storyUi").classList.toggle("hide");
+    });
+    document.addEventListener("keydown", e => {
+      if(e.key === "Escape" && document.getElementById("storyView").classList.contains("open")) closeStory();
+    });
+    window.addEventListener("resize", () => {
+      if(document.getElementById("storyView").classList.contains("open")) stFit();
+    });
 
     // event delegation for dynamic delete/edit buttons
     document.body.addEventListener("click",e=>{
@@ -3450,6 +3675,7 @@
       const lm=e.target.closest("[data-loadmore]"); if(lm){ historyLimit+=30; renderHistory(); return; }
       const as=e.target.closest("[data-addset]"); if(as){ openAddSetModal(as.dataset.addset); return; }
       const he=e.target.closest("[data-histedit]"); if(he){ editHistDay = editHistDay===he.dataset.histedit ? null : he.dataset.histedit; renderHistory(); return; }
+      const hs=e.target.closest("[data-histshot]"); if(hs){ openStory(hs.dataset.histshot); return; }
       const addx=e.target.closest("[data-addex]"); if(addx){ openAddExSheet({ kind:"split", splitId: addx.dataset.addex }); return; }
       const unl=e.target.closest("[data-unlink]"); if(unl){ unlinkExercise(unl.dataset.sp, unl.dataset.unlink); return; }
       const mu=e.target.closest("[data-moveup]"); if(mu){ moveExercise(mu.dataset.sp, mu.dataset.moveup, -1); return; }

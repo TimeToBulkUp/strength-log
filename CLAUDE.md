@@ -37,9 +37,10 @@ node -e "const fs=require('fs');const h=fs.readFileSync('index.html','utf8');con
 `__name` は一覧が壊れても名前ごと復元できるよう、各ユーザーblobに自己記述として持たせている。消さないこと。
 
 ### 初回登録 (onboarding) とプロフィール
-本当に何も無い初回起動時だけ（`loadMeta`、迷子データ復元も旧データ移行も無い場合）、`showOnboarding()`が名前・性別・トレーニング歴・目的を聞く全画面を出す。結果は各ユーザーblobの`data.profile`（`{gender, experience, purpose}`）に保存され、ユーザー切り替えシートの「プロフィールを編集」（`openProfileModal`/`saveProfile`）から後から変更できる。
-- `profile.purpose`（`strength`/`hypertrophy`/`cut`）は`targetFor`のしきい値（`PURPOSE_THRESHOLDS`）を切り替える: 筋力アップ=5回、筋量アップ=10回（デフォルト）、減量=15回以上で重量アップ。`profile`が無い既存ユーザーはhypertrophy扱いにフォールバックする。
-- `gender`は現状プロフィール保存のみで、計算には使っていない。`experience`（`beginner`/`intermediate`/`advanced`）は`planFor`の目安ロジックの分岐に使う（下記）。
+本当に何も無い初回起動時だけ（`loadMeta`、迷子データ復元も旧データ移行も無い場合）、`showOnboarding()`が名前・性別を聞く全画面を出す。結果は各ユーザーblobの`data.profile`（`{gender, coach}`）に保存され、ユーザー切り替えシートの「プロフィールを編集」（`openProfileModal`/`saveProfile`）から後から変更できる。
+- `gender`は`firstGuide`（初めての種目の重さの案内）にだけ使う。計算には使っていない。
+- `coach`はアクセスコード（`0816`のSHA-256を`CODE_HASH`に埋め込み）で有効化され、共有タブの表示を切り替える（`isCoach`/`updateShareTab`）。
+- **アスリート用の機能（`type`/`purpose`/段階式/不調日スキップ）は2026-11に削除済み。** 一般の人用に一本化してある。戻すときはタグ `athlete-base-2026-11` から取る。古いデータに残っている`type`/`purpose`/`period`は読まれず、プロフィール保存で消える。
 
 ### 埋め込みデータ (SUGANO_BUNDLE)
 `<script id="sugano-bundle" src="sugano-bundle.local.js">` が、あるユーザー(菅野涼太)のExcelから変換したセット（4,000件超、随時Excel取り込みで増える）を読み込む。初回に一度だけ取り込まれる。**このデータを破壊しないこと。** 破壊的変更をする関数（削除・マージ）は、必ず件数を確認してから。
@@ -81,11 +82,14 @@ tail -n +<その行+1> index.html >> index.personal.html
 - 履歴タブ: `renderHistory（30日ずつページング）/ setChip / splitsForDay / moveDay`
 - 分割タブ: `renderSplits / exRowHtml / openSplitModal / openAddExSheet / moveExercise`
 - ユーザー: `renderUserPill / renderUserList / switchUser / commitUser / runRecovery`
-- 目安ロジック: `planFor` が `profile.experience==="advanced"` かどうかで2方式に分岐する。
-  - **中級者・初心者（既定）**: `doubleTargets`。規定回数（`repsThresholds().up`）に全セットが達したら+1段階、達成までは同じ重量で回数を狙う複合プログレッション式。始めたて（過去セッション数<3）は繰り上げが2セットずつ。
-  - **上級者**: `advTarget`（`targetFor`にフォールバックあり）。直近3セッション（`recentSessions(exId,3)`）の重量が一定幅で伸びていればそのトレンドで次の重量を予測するトレンド学習式。
-  - 前回が「ボリューム未達の追加セット」で通常よりちょうど1セット多かった場合の吸収ロジック（catchup、`planFor`内）は上級者モードのみに残っている（中級・初心者は`doubleTargets`が完結して処理するため通らない）。
-  - 増量幅(`step`)は種目ごとの`exercise.step`（kg、種目編集モーダルで設定）→ `inferStep(exId)`（履歴から自動推定）→ `2.5`（既定）の優先順で決まる。
+- 共有タブ（コーチのみ）: `renderShareTab / shExRow / shAction / shRename / shSetRep / setExAttr / buildShareSetPayload / encodeShareSet / importMenu`。`data.shareSets`（自分の`data.splits`とは別の配布専用の分割）をリンク(`#menu=`)とQRで配る。種目行では上下ボタンで並び替え（`case "move"`）、部位・器具・種目タイプ・左右のチップ（`case "attr"` → `setExAttr`）、セット数・回数（`case "sets"` / `shSetRep`）をその場で編集できる。カタログ種目の変更は`data.exPrefs`への差分、カスタム種目は種目自体を書き換える（`saveEx`と同じルール）。
+- その日のまとめ（ストーリー用スクショ画面）: `buildStory(key) / stFit / openStory / closeStory / prevSessionBefore`。履歴の日付の横のカメラボタン（`data-histshot`）から9:16の全画面カードを出す。CSSは全部`st-`始まりで、文字サイズは`cqw`＋`--s`（`stFit`が1→0.6に縮めて1画面に収める）。
+- 目安ロジック: `planFor` がセット数と種目タイプで分岐する。回数の範囲は`repRange`（`GENERAL_RANGE`=8〜10回、片側種目は×2＝16〜20回）。共有メニューの指定（`activePlan`）があればそれが優先。
+  - **自重**: `bwTargets`。回数だけを階段式に積む。
+  - **4セット以上（補助・自重以外）**: `volTargets` + `volTopUp`（mode `"vol"`／表示は「ボリュームアップ」）。前のセットを重いセット・後ろ1〜2セットを軽いセットとし、1回のトレーニングで1か所だけ前進させ、合計ボリュームが必ず前回を上回るよう軽いセットの回数で調整する。
+  - **3セット以下**: `progState` → `lpTargets`（3×10法）または`wpTargets`（菅野式WP法。同じ重量で3回停滞すると切り替わる）。
+  - 補助種目（`kind:"assist"`）は数字が小さいほど前進なので、`sgn=-1`で重量を反転して計算し、`planFor`で向きを戻したあとにだけ0クランプする。この順番を崩さないこと（過去に補助が0kgになる事故があった）。
+  - 増量幅(`step`)は種目ごとの`exercise.step`（kg、種目編集モーダルで設定）→ `inferStep(exId)`（履歴から自動推定）→ `DEFAULT_STEP[kind]` → `2.5`（既定）の優先順。ダンベルは固定刻みではなく並び（`weightLadder`/`dbPerSnap`/`dbPerUp`/`dbPerDown`：1個10kgまで1kg刻み、その先2kg刻み×個数）で上下する。
   - 重量は入力・計算・刻み推定・表示すべて**小数第2位**まで対応（`roundW`/`fmtW`/`snapStep`）。ボリューム・差分表示は従来通り`fmtNum`（小数1桁）のまま区別すること。
 - セッションのグルーピング: `sessionKey`/`currentSessionKey`/`sessionMap`が、前のセットから1時間以内なら日付をまたいでも同じセッション（同じ日）として扱う（深夜練習対応）。`dateKey`/`todayKey`はラベル表示・インポート時の重複判定にのみ残っており、集計系（`exSessions`/`todaySetsOf`/`pastSessionsList`/`renderToday`/`renderHistory`/`moveDay`）は`sessionKey`基準。`_sessionMap`は`save()`内で毎回無効化される。
 
